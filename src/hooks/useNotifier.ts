@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useRef } from "react";
 
+import { useUnmount } from "./useUnmount";
+import { disposeSymbol } from "../symbols";
 import type { InitialState, Notifier } from "../types";
 import { notifier as createNotifier } from "../utils/notifier";
 
@@ -28,7 +30,13 @@ import { notifier as createNotifier } from "../utils/notifier";
  * }
  * ```
  */
-export function useNotifier<T>(initialState: InitialState<T>): Notifier<T> {
-    const [notifier] = useState(() => createNotifier(initialState));
-    return notifier;
+export function useNotifier<T>(initialState: InitialState<Notifier<T>>): Notifier<T>;
+export function useNotifier<T>(initialState: InitialState<T>): Notifier<T>;
+export function useNotifier<T>(initialState: any): Notifier<T> {
+    const notifierRef = useRef<Notifier<T>>(null);
+    if (notifierRef.current === null) {
+        notifierRef.current = createNotifier(initialState);
+    }
+    useUnmount((notifierRef.current as any)[disposeSymbol]);
+    return notifierRef.current;
 }

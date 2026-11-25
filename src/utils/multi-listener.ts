@@ -1,5 +1,5 @@
 import type {
-    InferNotifierValues,
+    InferNotifierStates,
     ListenerCallback,
     Notifier,
     VoidCallback
@@ -35,7 +35,7 @@ export function multiListener<
     const T extends readonly Notifier<unknown>[]
 >(
     notifiers: T,
-    callback: ListenerCallback<InferNotifierValues<T>>
+    callback: ListenerCallback<InferNotifierStates<T>>
 ): VoidCallback {
     let prevState: any = null;
     const listener = () => {

@@ -17,6 +17,4 @@ pnpm-debug.log*
 .DS_Store
 
 # Editor directories
-.vscode/*
-!.vscode/extensions.json
 .idea/

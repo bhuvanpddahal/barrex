@@ -1,16 +1,55 @@
 import type { JSX, ReactNode } from "react";
 
 export type NodeKey = string | symbol;
+export type Primitive = boolean | number | string | bigint | symbol | Date | null | undefined;
+
+/** Built-in types that satisfy the `object` type. */
+type BuiltInObject =
+    | Date
+    | RegExp
+    | Map<unknown, unknown>
+    | Set<unknown>
+    | WeakMap<object, unknown>
+    | WeakSet<object>
+    | Promise<unknown>
+    | Error
+    | ArrayBuffer
+    | SharedArrayBuffer
+    | DataView
+    | Int8Array
+    | Uint8Array
+    | Uint8ClampedArray
+    | Int16Array
+    | Uint16Array
+    | Int32Array
+    | Uint32Array
+    | Float32Array
+    | Float64Array
+    | BigInt64Array
+    | BigUint64Array;
+
+/** Helper type to detect if T is a plain object. */
+type IsPlainObject<T> = [T] extends [BuiltInObject] ? false : true;
+
+/** Recursively unwraps notifier's state, unwraps any notifiers inside it to its actual value. */
+export type UnwrapNotifierState<T> =
+    [T] extends [Notifier<infer U>]
+    ? UnwrapNotifierState<U>
+    : [T] extends [Array<infer Item>]
+    ? Array<UnwrapNotifierState<Item>>
+    : IsPlainObject<T> extends true
+    ? { [K in keyof T]: UnwrapNotifierState<T[K]> }
+    : T;
 
 /**
  * The core methods available on every notifier node in the `barrex` tree.
  */
 type BaseNotifier<T> = {
     /** Retrieves the current value of the notifier state. */
-    get(): T;
+    get(): UnwrapNotifierState<T>;
 
     /** Updates the notifier state with a new value or an updater function, returning true if updated. */
-    set(state: SetState<T>): boolean;
+    set(state: SetState<UnwrapNotifierState<T>>): boolean;
 
     /** Subscribes a listener callback to state updates, returning an unsubscribe function. */
     subscribe(listener: VoidCallback): VoidCallback;
@@ -23,11 +62,12 @@ type BaseNotifier<T> = {
 type NotifierNode<T> = (
     [T] extends [Array<any>]
     ? {
-        // Allow only numeric / tuple index access, stripping all array prototype methods & length
-        [K in Extract<keyof T, number | `${number}`>]: T[K] extends Function ? T[K] : Notifier<T[K]>;
+        // Allow only numeric / tuple index access, stripping all array prototype methods
+        [K in Extract<keyof T, number | `${number}`>]:
+        T[K] extends (Function | Notifier<unknown>) ? T[K] : Notifier<T[K]>;
     }
     : [T] extends [object]
-    ? { [K in keyof T]: T[K] extends Function ? T[K] : Notifier<T[K]> }
+    ? { [K in keyof T]: T[K] extends (Function | Notifier<unknown>) ? T[K] : Notifier<T[K]> }
     : object
 ) & BaseNotifier<T>;
 
@@ -59,12 +99,12 @@ interface BaseListenerProps {
 /**
  * Props for the single `Listener` component wrapper.
  */
-export interface ListenerProps<T, U = T> extends BaseListenerProps {
+export interface ListenerProps<T, U = UnwrapNotifierState<T>> extends BaseListenerProps {
     /** The source notifier instance to listen to. */
     notifier: Notifier<T>;
 
     /** Optional function to transform or compute a specific slice from the notifier state. */
-    selector?: StateSelector<T, U>;
+    selector?: StateSelector<UnwrapNotifierState<T>, U>;
 
     /** Optional custom comparer. Returns true to skip re-rendering when states are equal. */
     areStatesEqual?: StatesComparer<U>;
@@ -77,7 +117,7 @@ export interface ListenerProps<T, U = T> extends BaseListenerProps {
  * Props for the `MultiListener` component.
  */
 export type MultiListenerProps<
-    T extends readonly Notifier<unknown>[], U = InferNotifierValues<T>
+    T extends readonly Notifier<unknown>[], U = InferNotifierStates<T>
 > = MultiListenerWithSelectorProps<T, U> | MultiListenerWithoutSelectorProps<T>;
 
 /**
@@ -91,7 +131,7 @@ export interface MultiListenerWithSelectorProps<
     notifiers: T;
 
     /** Function to transform or combine the tuple values into a custom shape U. */
-    selector: StateSelector<InferNotifierValues<T>, U>;
+    selector: StateSelector<InferNotifierStates<T>, U>;
 
     /**
      * Optional custom comparer. Returns true to skip re-rendering when states are equal.
@@ -115,10 +155,10 @@ export interface MultiListenerWithoutSelectorProps<
     selector?: undefined;
 
     /** Optional custom comparer for the state tuple. Defaults to a smart tuple-aware shallow equality checker. */
-    areStatesEqual?: StatesComparer<InferNotifierValues<T>>;
+    areStatesEqual?: StatesComparer<InferNotifierStates<T>>;
 
     /** A render-prop function receiving the resolved state tuple and optional stableChild. */
-    children: ChildrenRenderer<InferNotifierValues<T>>;
+    children: ChildrenRenderer<InferNotifierStates<T>>;
 }
 
 /**
@@ -167,10 +207,10 @@ export type InitialState<T> = (T extends Function ? never : (T | StateInitialize
 /** A render-prop function signature for rendering reactive components. */
 export type ChildrenRenderer<T> = (state: T, stableChild?: JSX.Element) => ReactNode;
 
-/** Helper type to extract the underlying value type T from a Notifier<T>. */
-export type InferNotifierValue<N> = N extends Notifier<infer T> ? T : never;
+/** Helper type to extract the underlying state type from T of a `Notifier<T>`. */
+export type InferNotifierState<T> = T extends Notifier<infer U> ? UnwrapNotifierState<U> : never;
 
 /** Mapped tuple type to transform `[Notifier<A>, Notifier<B>]` into `[A, B]`. */
-export type InferNotifierValues<T extends readonly Notifier<unknown>[]> = {
-    [K in keyof T]: InferNotifierValue<T[K]>;
+export type InferNotifierStates<T extends readonly Notifier<unknown>[]> = {
+    [K in keyof T]: InferNotifierState<T[K]>;
 };

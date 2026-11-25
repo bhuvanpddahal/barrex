@@ -1,4 +1,9 @@
-import type { ListenerCallback, Notifier, VoidCallback } from "../types";
+import type {
+    ListenerCallback,
+    Notifier,
+    UnwrapNotifierState,
+    VoidCallback
+} from "../types";
 
 /**
  * Subscribes imperatively to a `barrex` notifier outside of React component trees.
@@ -24,7 +29,7 @@ import type { ListenerCallback, Notifier, VoidCallback } from "../types";
  */
 export function listener<T>(
     notifier: Notifier<T>,
-    callback: ListenerCallback<T>
+    callback: ListenerCallback<UnwrapNotifierState<T>>
 ): VoidCallback {
     let prevState = notifier.get();
     const unsubscribe = notifier.subscribe(() => {

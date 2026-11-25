@@ -1,4 +1,4 @@
-import { NotifierRoot } from "../notifier";
+import { RootNode } from "../nodes";
 import { isFunction, isNotifier } from "./helpers";
 import type { InitialState, Notifier } from "../types";
 
@@ -44,6 +44,6 @@ export function notifier<T>(initialState: unknown): Notifier<T> {
 }
 
 function createNotifier<T>(state: T): Notifier<T> {
-    const root = new NotifierRoot(state);
-    return root.rootNode.proxy as Notifier<T>;
+    const rootNode = new RootNode(state);
+    return rootNode.proxy as Notifier<T>;
 }

@@ -1,7 +1,7 @@
 import { useCallback, useRef, useSyncExternalStore } from "react";
 
 import type {
-    InferNotifierValues,
+    InferNotifierStates,
     Notifier,
     StatesComparer,
     StateSelector,
@@ -39,7 +39,7 @@ export function useMultiListener<
     const U
 >(
     notifiers: T,
-    selector: StateSelector<InferNotifierValues<T>, U>,
+    selector: StateSelector<InferNotifierStates<T>, U>,
     areStatesEqual?: StatesComparer<U>
 ): U;
 
@@ -48,8 +48,8 @@ export function useMultiListener<
 >(
     notifiers: T,
     selector?: undefined,
-    areStatesEqual?: StatesComparer<InferNotifierValues<T>>
-): InferNotifierValues<T>;
+    areStatesEqual?: StatesComparer<InferNotifierStates<T>>
+): InferNotifierStates<T>;
 
 export function useMultiListener(
     notifiers: Notifier<unknown>[],

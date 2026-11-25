@@ -1,6 +1,11 @@
 import { useRef, useSyncExternalStore } from "react";
 
-import type { Notifier, StatesComparer, StateSelector } from "../types";
+import type {
+    Notifier,
+    StatesComparer,
+    StateSelector,
+    UnwrapNotifierState
+} from "../types";
 
 /**
  * Subscribes a React component to a `barrex` notifier, enabling precise, 
@@ -30,9 +35,9 @@ import type { Notifier, StatesComparer, StateSelector } from "../types";
  * }
  * ```
  */
-export function useListener<T, U = T>(
+export function useListener<T, U = UnwrapNotifierState<T>>(
     notifier: Notifier<T>,
-    selector?: StateSelector<T, U>,
+    selector?: StateSelector<UnwrapNotifierState<T>, U>,
     areStatesEqual?: StatesComparer<U>
 ): U {
     const prevState = useRef<U>(null);

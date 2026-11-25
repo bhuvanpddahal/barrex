@@ -1,9 +1,9 @@
 import { memo } from "react";
 
-import type { ListenerProps } from "../types";
 import { useListener } from "../hooks/useListener";
+import type { ListenerProps, UnwrapNotifierState } from "../types";
 
-function ListenerComponent<T, U = T>({
+function ListenerComponent<T, U = UnwrapNotifierState<T>>({
     notifier,
     selector,
     areStatesEqual,
