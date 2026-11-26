@@ -76,6 +76,7 @@ export function Counter() {
   - [Listener](./docs/components/listener.md)
   - [MultiListener](./docs/components/multi-listener.md)
   - [IsolatedContainer](./docs/components/isolated-container.md)
+- **[Nested Notifiers](./docs/nested-notifiers.md)**
 
 ---
 

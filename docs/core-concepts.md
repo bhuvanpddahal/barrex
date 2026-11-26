@@ -1,8 +1,8 @@
-## Core Concepts
+# Core Concepts
 
 Understanding how `barrex` manages state comes down to two primary primitives: **Notifiers** and **Listeners**.
 
-### 1. Notifiers (The Source of Truth)
+## 1. Notifiers (The Source of Truth)
 
 A notifier wraps any valid value into an observable, fully-typed proxy node.
 
@@ -11,7 +11,7 @@ A notifier wraps any valid value into an observable, fully-typed proxy node.
   - [`notifier`](./utils/notifier.md): Designed to be used **outside of React**. Perfect for global state stores, services, or cross-module state management.
   - [`useNotifier`](./hooks/use-notifier.md): Designed to be used **inside React components**. Ideal for local states that belong strictly to a single page or a small subtree of components.
 
-### 2. Listeners (Fine-Grained Reactivity)
+## 2. Listeners (Fine-Grained Reactivity)
 
 Listeners consume notifiers to achieve precise, fine-grained reactivity. Instead of re-rendering an entire component tree when any property changes, listeners ensure that components or subscriber functions only re-render when the exact state slice they care about updates.
 

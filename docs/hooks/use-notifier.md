@@ -96,3 +96,7 @@ export function UserProfileCard() {
   );
 }
 ```
+
+---
+
+> **Composing & Nesting Notifiers:** `useNotifier` supports passing existing notifiers directly—at the top level, inside objects, or inside arrays—so component state automatically stays in sync with shared or upstream notifiers. See [Nested & Composed Notifiers](../nested-notifiers.md) for details and examples.

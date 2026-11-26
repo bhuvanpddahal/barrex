@@ -104,3 +104,7 @@ export const settingsNotifier = notifier<SettingsState>(() => {
   };
 });
 ```
+
+---
+
+> **Composing & Nesting Notifiers:** You can pass existing notifiers directly into `notifier` and `useNotifier` (top-level, inside objects, or inside arrays) to keep state automatically linked across notifiers. See [Nested & Composed Notifiers](../nested-notifiers.md) for details and examples.
