@@ -29,7 +29,9 @@ type BuiltInObject =
     | BigUint64Array;
 
 /** Helper type to detect if T is a plain object. */
-type IsPlainObject<T> = [T] extends [BuiltInObject] ? false : true;
+type IsPlainObject<T> = [T] extends [object]
+    ? [T] extends [BuiltInObject] ? false : true
+    : false;
 
 /** Recursively unwraps notifier's state, unwraps any notifiers inside it to its actual value. */
 export type UnwrapNotifierState<T> =
@@ -50,9 +52,6 @@ type BaseNotifier<T> = {
 
     /** Updates the notifier state with a new value or an updater function, returning true if updated. */
     set(state: SetState<UnwrapNotifierState<T>>): boolean;
-
-    /** Subscribes a listener callback to state updates, returning an unsubscribe function. */
-    subscribe(listener: VoidCallback): VoidCallback;
 };
 
 /**
@@ -66,7 +65,7 @@ type NotifierNode<T> = (
         [K in Extract<keyof T, number | `${number}`>]:
         T[K] extends (Function | Notifier<unknown>) ? T[K] : Notifier<T[K]>;
     }
-    : [T] extends [object]
+    : IsPlainObject<T> extends true
     ? { [K in keyof T]: T[K] extends (Function | Notifier<unknown>) ? T[K] : Notifier<T[K]> }
     : object
 ) & BaseNotifier<T>;

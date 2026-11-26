@@ -6,6 +6,7 @@ import type {
     StateSelector,
     UnwrapNotifierState
 } from "../types";
+import { subscribeSymbol } from "../symbols";
 
 /**
  * Subscribes a React component to a `barrex` notifier, enabling precise, 
@@ -43,7 +44,7 @@ export function useListener<T, U = UnwrapNotifierState<T>>(
     const prevState = useRef<U>(null);
 
     return useSyncExternalStore(
-        notifier.subscribe,
+        (notifier as any)[subscribeSymbol],
         () => {
             const nextState = selector
                 ? selector(notifier.get())

@@ -6,11 +6,13 @@ export function useUnmount(callback: VoidCallback) {
     if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {
         const didRunStrictCleanupRef = useRef(false);
         useEffect(() => {
-            if (didRunStrictCleanupRef.current) {
-                return callback;
-            } else {
-                didRunStrictCleanupRef.current = true;
-            }
+            return () => {
+                if (didRunStrictCleanupRef.current) {
+                    callback();
+                } else {
+                    didRunStrictCleanupRef.current = true;
+                }
+            };
         }, []);
     } else {
         useEffect(() => callback, []);

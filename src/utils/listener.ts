@@ -4,6 +4,7 @@ import type {
     UnwrapNotifierState,
     VoidCallback
 } from "../types";
+import { subscribeSymbol } from "../symbols";
 
 /**
  * Subscribes imperatively to a `barrex` notifier outside of React component trees.
@@ -32,7 +33,7 @@ export function listener<T>(
     callback: ListenerCallback<UnwrapNotifierState<T>>
 ): VoidCallback {
     let prevState = notifier.get();
-    const unsubscribe = notifier.subscribe(() => {
+    const unsubscribe = (notifier as any)[subscribeSymbol](() => {
         const nextState = notifier.get();
         if (nextState !== prevState) {
             callback(nextState);

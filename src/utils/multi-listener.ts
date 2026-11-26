@@ -5,6 +5,7 @@ import type {
     VoidCallback
 } from "../types";
 import { areStatesEqual } from "./helpers";
+import { subscribeSymbol } from "../symbols";
 
 /**
  * Subscribes imperatively to multiple `barrex` notifiers simultaneously outside of React.
@@ -46,7 +47,7 @@ export function multiListener<
         }
     };
     const unsubscribeFns = notifiers.map((notifier) => {
-        return notifier.subscribe(listener);
+        return (notifier as any)[subscribeSymbol](listener);
     });
     const unsubscribe = () => unsubscribeFns.forEach((fn) => fn());
     listener();

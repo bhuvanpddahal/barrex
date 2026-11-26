@@ -7,6 +7,7 @@ import type {
     StateSelector,
     VoidCallback
 } from "../types";
+import { subscribeSymbol } from "../symbols";
 import { areStatesEqual as areStatesEqualFn } from "../utils/helpers";
 
 /**
@@ -60,7 +61,7 @@ export function useMultiListener(
 
     const subscribe = useCallback((callback: VoidCallback) => {
         const unsubscribeFns = notifiers.map((notifier) => {
-            return notifier.subscribe(callback);
+            return (notifier as any)[subscribeSymbol](callback);
         });
         return () => unsubscribeFns.forEach((fn) => fn());
     }, notifiers);

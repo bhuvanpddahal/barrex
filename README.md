@@ -2,7 +2,7 @@
 
 > The bare essentials for state management in React.
 
-`barrex` is a lightweight, explicit, and fully-typed React state management library built on a proxy-driven path architecture. Designed as a predictable, no-magic alternative, it gives you fine-grained reactivity with a clean `.get()`, `.set()`, and `.subscribe()` API powered by `useSyncExternalStore`.
+`barrex` is a lightweight, explicit, and fully-typed React state management library built on a proxy-driven path architecture. Designed as a predictable, no-magic alternative, it pairs a clean `.get()` and `.set()` API with fine-grained reactivity powered by `useSyncExternalStore`.
 
 ---
 

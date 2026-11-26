@@ -5,6 +5,13 @@ import type {
     VoidCallback
 } from "./types";
 import {
+    disposeSymbol,
+    getNodeSymbol,
+    notifierSymbol,
+    nullSymbol,
+    subscribeSymbol
+} from "./symbols";
+import {
     isArray,
     isFunction,
     isNotifier,
@@ -12,7 +19,6 @@ import {
     isPrimitive,
     shallowCopy
 } from "./utils/helpers";
-import { disposeSymbol, getNodeSymbol, notifierSymbol, nullSymbol } from "./symbols";
 
 abstract class Node {
     protected state: unknown;
@@ -190,10 +196,10 @@ abstract class Node {
                 get: (_, prop) => {
                     if (prop === "get") return this.get;
                     if (prop === "set") return this.dispatchSet;
-                    if (prop === "subscribe") return this.subscribe;
+                    if (prop === subscribeSymbol) return this.subscribe;
+                    if (prop === disposeSymbol) return this.dispose;
                     if (prop === notifierSymbol) return true;
                     if (prop === getNodeSymbol) return this;
-                    if (prop === disposeSymbol) return this.dispose;
 
                     const state = this.peek();
                     if (isObjectOrArray(state) && Object.hasOwn(state, prop)) {
