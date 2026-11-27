@@ -6,7 +6,7 @@ import type {
     StateSelector,
     UnwrapNotifierState
 } from "../types";
-import { subscribeSymbol } from "../symbols";
+import { nullSymbol, subscribeSymbol } from "../symbols";
 
 /**
  * Subscribes a React component to a `barrex` notifier, enabling precise, 
@@ -41,21 +41,23 @@ export function useListener<T, U = UnwrapNotifierState<T>>(
     selector?: StateSelector<UnwrapNotifierState<T>, U>,
     areStatesEqual?: StatesComparer<U>
 ): U {
-    const prevState = useRef<U>(null);
+    const prevState = useRef<U | typeof nullSymbol>(nullSymbol);
+
+    const getSnapshot = () => {
+        const nextState = selector
+            ? selector(notifier.get())
+            : notifier.get() as unknown as U;
+        if (areStatesEqual && prevState.current !== nullSymbol) {
+            const areEqual = areStatesEqual(prevState.current, nextState);
+            if (areEqual) return prevState.current;
+        }
+        prevState.current = nextState;
+        return nextState;
+    };
 
     return useSyncExternalStore(
         (notifier as any)[subscribeSymbol],
-        () => {
-            const nextState = selector
-                ? selector(notifier.get())
-                : notifier.get() as unknown as U;
-            if (areStatesEqual && prevState.current !== null) {
-                const areEqual = areStatesEqual(prevState.current, nextState);
-                if (areEqual) return prevState.current;
-            }
-            prevState.current = nextState;
-            return nextState;
-        },
-        () => (selector ? selector(notifier.get()) : notifier.get() as unknown as U)
+        getSnapshot,
+        getSnapshot
     );
 }

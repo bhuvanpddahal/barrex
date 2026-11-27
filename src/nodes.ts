@@ -8,7 +8,6 @@ import {
     disposeSymbol,
     getNodeSymbol,
     notifierSymbol,
-    nullSymbol,
     subscribeSymbol
 } from "./symbols";
 import {
@@ -35,18 +34,32 @@ abstract class Node {
     }
 
     public abstract dispose(): void;
-    public abstract peek(): unknown;
-    public abstract set(state: SetState<unknown>, fromChild?: boolean): boolean;
+
+    public peek() { return this.state; }
 
     public get = (): unknown => {
-        const state = this.peek();
-        if (this.resolved) return state;
-        this.resolveSubtree(state);
+        if (!this.resolved) {
+            this.resolveSubtree(this.state);
+        }
         return this.state;
     };
 
-    public dispatchSet = (state: SetState<unknown>) => {
-        return this.set(state, false);
+    private set = (state: SetState<unknown>) => {
+        const prevState = this.get();
+        const newState = isFunction(state)
+            ? (state as StateUpdater<unknown>)(prevState)
+            : state;
+        if (prevState !== newState) {
+            if (this instanceof ChildNode) {
+                const parentState = this.parent.state;
+                (parentState as any)[this.key] = newState;
+            }
+            this.state = newState;
+            this.propagateUpdate();
+            this.syncChildren();
+            return true;
+        }
+        return false;
     };
 
     private subscribe = (callback: VoidCallback) => {
@@ -63,48 +76,12 @@ abstract class Node {
         };
     };
 
-    protected notifyListeners() {
-        this.listeners?.forEach((listener) => listener());
-    }
-
-    protected notifyLinkedFromNodes(newState: unknown) {
-        this.linkedFromNodes?.forEach((node) => {
-            node.state = newState;
-            (node.parent.peek() as any)[node.key] = newState;
-            if (node.parent.resolved) {
-                node.parent.set(shallowCopy);
-            }
-        });
-    }
-
-    public addLinkedFromNode(node: ChildNode) {
-        if (!this.linkedFromNodes) {
-            this.linkedFromNodes = new Set();
-        }
-        this.linkedFromNodes.add(node);
-        if (this instanceof ChildNode) {
-            this.root.addLinkedNode(this);
-        }
-    }
-
-    public removeLinkedFromNode(node: ChildNode) {
-        if (this.linkedFromNodes) {
-            this.linkedFromNodes.delete(node);
-            if (!this.linkedFromNodes.size) {
-                this.linkedFromNodes = undefined;
-                if (this instanceof ChildNode && !this.isLinkedToNode) {
-                    this.root.removeLinkedNode(this);
-                }
-            }
-        }
-    }
-
     private bridgePath(keys: [NodeKey, ...NodeKey[]]) {
         let parentNode = this as Node;
         const rootNode = (this instanceof ChildNode ? this.root : this) as RootNode;
         for (let index = 0; index < keys.length - 1; index++) {
             const key = keys[index];
-            const state = (parentNode.peek() as any)[key];
+            const state = (parentNode.state as any)[key];
             const childNode = new ChildNode(key, rootNode, parentNode, state);
             if (!parentNode.children) {
                 parentNode.children = new Map();
@@ -114,12 +91,12 @@ abstract class Node {
         }
         const key = keys[keys.length - 1];
         const currentNode = new ChildNode(
-            key, rootNode, parentNode, (parentNode.peek() as any)[key]
+            key, rootNode, parentNode, (parentNode.state as any)[key]
         );
         return currentNode;
     }
 
-    private resolveSubtree(state: unknown, keys?: [NodeKey, ...NodeKey[]]) {
+    private resolveSubtree(state: unknown, keys?: [NodeKey, ...NodeKey[]]): ChildNode | undefined {
         if (isPrimitive(state)) {
             if (!keys) this.resolved = true;
             return;
@@ -129,7 +106,7 @@ abstract class Node {
             if (keys) {
                 const currentNode = this.bridgePath(keys);
                 currentNode.establishLink();
-                (currentNode.parent.peek() as any)[currentNode.key] = currentNode.peek();
+                (currentNode.parent.state as any)[currentNode.key] = currentNode.state;
                 if (currentNode.parent !== this) {
                     return currentNode.parent as ChildNode;
                 }
@@ -173,18 +150,61 @@ abstract class Node {
         }
     }
 
-    protected reconcileChildren(prevState: unknown, newState: unknown) {
-        if (!this.children || !isArray(prevState) || !isArray(newState)) {
-            return;
+    public addLinkedFromNode(node: ChildNode) {
+        if (!this.linkedFromNodes) {
+            this.linkedFromNodes = new Set();
         }
-        for (const [key, child] of this.children) {
-            const index = key as `${number}`;
-            const prevChildState = prevState[index];
-            const newChildState = newState[index];
-            if (newChildState !== prevChildState) {
-                child.notifySubtree();
+        this.linkedFromNodes.add(node);
+        if (this instanceof ChildNode) {
+            this.root.addLinkedNode(this);
+        }
+    }
+
+    public removeLinkedFromNode(node: ChildNode) {
+        if (this.linkedFromNodes) {
+            this.linkedFromNodes.delete(node);
+            if (!this.linkedFromNodes.size) {
+                this.linkedFromNodes = undefined;
+                if (this instanceof ChildNode && !this.isLinkedToNode) {
+                    this.root.removeLinkedNode(this);
+                }
             }
         }
+    }
+
+    private propagateUpdate() {
+        if (this instanceof ChildNode && this.parent.resolved) {
+            this.parent.state = shallowCopy(this.parent.state as object);
+            this.parent.propagateUpdate();
+        }
+        this.notifyLinkedFromNodes();
+        this.notifyListeners();
+    }
+
+    private syncChildren() {
+        if (!this.children) return;
+        for (const child of this.children.values()) {
+            const prevState = child.state;
+            const newState = (this.state as any)[child.key];
+            if (prevState !== newState) {
+                child.state = newState;
+                child.notifyListeners();
+                child.notifyLinkedFromNodes();
+                child.syncChildren();
+            }
+        }
+    }
+
+    private notifyLinkedFromNodes() {
+        this.linkedFromNodes?.forEach((node) => {
+            (node.parent.state as any)[node.key] = this.state;
+            node.state = this.state;
+            node.parent.notifyListeners();
+        });
+    }
+
+    private notifyListeners() {
+        this.listeners?.forEach((listener) => listener());
     }
 
     private setTrap() { return false; }
@@ -195,13 +215,13 @@ abstract class Node {
             {
                 get: (_, prop) => {
                     if (prop === "get") return this.get;
-                    if (prop === "set") return this.dispatchSet;
+                    if (prop === "set") return this.set;
                     if (prop === subscribeSymbol) return this.subscribe;
                     if (prop === disposeSymbol) return this.dispose;
                     if (prop === notifierSymbol) return true;
                     if (prop === getNodeSymbol) return this;
 
-                    const state = this.peek();
+                    const state = this.state;
                     if (isObjectOrArray(state) && Object.hasOwn(state, prop)) {
                         const value = (state as any)[prop];
                         if (isFunction(value)) return value;
@@ -242,25 +262,6 @@ export class RootNode extends Node {
         }
     };
 
-    public peek() { return this.state; }
-
-    public set(state: SetState<unknown>, fromChild = true) {
-        const prevState = this.get();
-        const newState = isFunction(state)
-            ? (state as StateUpdater<unknown>)(prevState)
-            : state;
-        if (newState !== prevState) {
-            this.state = newState;
-            this.notifyLinkedFromNodes(newState);
-            this.notifyListeners();
-            if (!fromChild) {
-                this.reconcileChildren(prevState, newState);
-            }
-            return true;
-        }
-        return false;
-    }
-
     public addLinkedNode(node: ChildNode) {
         if (!this.linkedNodes) {
             this.linkedNodes = new Set();
@@ -300,43 +301,7 @@ class ChildNode extends Node {
             this.linkedFromNodes = undefined;
         }
         this.severLink();
-    }
-
-    public peek(): unknown {
-        return this.state !== nullSymbol
-            ? this.state
-            : (this.state = (this.parent.peek() as any)[this.key]);
-    }
-
-    public set(state: SetState<unknown>, fromChild = true) {
-        const prevState = this.get();
-        const newState = isFunction(state)
-            ? (state as StateUpdater<unknown>)(prevState)
-            : state;
-        if (newState !== prevState) {
-            const parentState = this.parent.peek();
-            let isSet: boolean;
-            if (this.parent.resolved) {
-                const newParentState = shallowCopy(parentState as object);
-                (newParentState as any)[this.key] = newState;
-                isSet = this.parent.set(newParentState);
-            } else {
-                (parentState as any)[this.key] = newState;
-                isSet = true;
-            }
-            if (isSet) {
-                this.state = newState;
-                this.notifyLinkedFromNodes(newState);
-                this.notifyListeners();
-                if (!fromChild) {
-                    this.reconcileChildren(prevState, newState);
-                }
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
+    };
 
     public establishLink() {
         const linkedToNode: Node = (this.proxy as any)[getNodeSymbol];
@@ -356,16 +321,6 @@ class ChildNode extends Node {
             }
             this.linkedToNode = undefined;
             this.proxy = {};
-        }
-    }
-
-    public notifySubtree() {
-        this.state = nullSymbol;
-        this.notifyListeners();
-        if (this.children) {
-            for (const child of this.children.values()) {
-                child.notifySubtree();
-            }
         }
     }
 }
