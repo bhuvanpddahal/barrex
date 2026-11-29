@@ -106,8 +106,6 @@ export function PremiumFeatureBanner() {
   const hasAccess = useMultiListener(
     [authNotifier, subscriptionNotifier],
     ([auth, sub]) => auth.isLoggedIn && sub.tier === "premium",
-    // Optional custom boolean comparator
-    (prev, next) => prev === next,
   );
 
   if (!hasAccess) {

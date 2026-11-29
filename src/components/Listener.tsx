@@ -24,6 +24,8 @@ function ListenerComponent<T, U = UnwrapNotifierState<T>>({
  * 
  * @see [Barrex Docs](https://github.com/bhuvanpddahal/barrex/blob/main/docs/components/listener.md)
  * 
+ * @template T The raw type of the source notifier state.
+ * @template U The resolved type after applying the selector.
  * @param props The component props.
  * 
  * @example

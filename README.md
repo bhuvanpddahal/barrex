@@ -68,6 +68,7 @@ export function Counter() {
   - [notifier](./docs/utils/notifier.md)
   - [listener](./docs/utils/listener.md)
   - [multiListener](./docs/utils/multi-listener.md)
+  - [batch](./docs/utils/batch.md)
 - **Hooks**
   - [useNotifier](./docs/hooks/use-notifier.md)
   - [useListener](./docs/hooks/use-listener.md)

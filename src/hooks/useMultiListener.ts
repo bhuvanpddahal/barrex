@@ -20,6 +20,9 @@ import { areStatesEqual as areStatesEqualFn } from "../utils/helpers";
  * 
  * @see [Barrex Docs](https://github.com/bhuvanpddahal/barrex/blob/main/docs/hooks/use-multi-listener.md)
  * 
+ * @template T The type of the array of source notifiers.
+ * @template U The resolved type after applying the selector.
+ * 
  * @param notifiers A readonly tuple array of source notifiers to subscribe to.
  * @param selector Optional function to transform or combine the tuple values into a custom shape.
  * @param areStatesEqual Optional custom comparator. Defaults to a smart tuple-aware shallow equality checker.
