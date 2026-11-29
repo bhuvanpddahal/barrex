@@ -1,4 +1,5 @@
 // Utilities
+export { batch } from "./utils/batch";
 export { notifier } from "./utils/notifier";
 export { listener } from "./utils/listener";
 export { multiListener } from "./utils/multi-listener";

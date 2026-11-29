@@ -14,10 +14,11 @@ import {
     isArray,
     isFunction,
     isNotifier,
-    isObjectOrArray,
+    isObject,
     isPrimitive,
     shallowCopy
 } from "./utils/helpers";
+import { batchDepth, enqueueCallbacks, flushPending } from "./utils/batch";
 
 abstract class Node {
     protected state: unknown;
@@ -57,6 +58,9 @@ abstract class Node {
             this.state = newState;
             this.propagateUpdate();
             this.syncChildren();
+            if (batchDepth === 0) {
+                flushPending();
+            }
             return true;
         }
         return false;
@@ -188,8 +192,8 @@ abstract class Node {
             const newState = (this.state as any)[child.key];
             if (prevState !== newState) {
                 child.state = newState;
-                child.notifyListeners();
                 child.notifyLinkedFromNodes();
+                child.notifyListeners();
                 child.syncChildren();
             }
         }
@@ -204,7 +208,9 @@ abstract class Node {
     }
 
     private notifyListeners() {
-        this.listeners?.forEach((listener) => listener());
+        if (this.listeners?.size) {
+            enqueueCallbacks(this.listeners);
+        }
     }
 
     private setTrap() { return false; }
@@ -222,7 +228,7 @@ abstract class Node {
                     if (prop === getNodeSymbol) return this;
 
                     const state = this.state;
-                    if (isObjectOrArray(state) && Object.hasOwn(state, prop)) {
+                    if (isObject(state) && Object.hasOwn(state, prop)) {
                         const value = (state as any)[prop];
                         if (isFunction(value)) return value;
 

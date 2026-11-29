@@ -38,9 +38,13 @@ export function multiListener<
     notifiers: T,
     callback: ListenerCallback<InferNotifierStates<T>>
 ): VoidCallback {
+    let prevState: any = null;
     const listener = () => {
         const nextState = notifiers.map((notifier) => notifier.get()) as any;
-        callback(nextState);
+        if (!areStatesEqual(prevState, nextState)) {
+            prevState = nextState;
+            callback(nextState);
+        }
     };
     const unsubscribeFns = notifiers.map((notifier) => {
         return (notifier as any)[subscribeSymbol](listener);

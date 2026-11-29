@@ -32,10 +32,14 @@ export function listener<T>(
     notifier: Notifier<T>,
     callback: ListenerCallback<UnwrapNotifierState<T>>
 ): VoidCallback {
+    let prevState = notifier.get();
     const unsubscribe = (notifier as any)[subscribeSymbol](() => {
         const nextState = notifier.get();
-        callback(nextState);
+        if (nextState !== prevState) {
+            prevState = nextState;
+            callback(nextState);
+        }
     });
-    callback(notifier.get());
+    callback(prevState);
     return unsubscribe;
 }
