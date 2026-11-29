@@ -12,6 +12,7 @@ import {
 } from "./symbols";
 import {
     isArray,
+    isChildNode,
     isFunction,
     isNotifier,
     isObject,
@@ -51,7 +52,7 @@ abstract class Node {
             ? (state as StateUpdater<unknown>)(prevState)
             : state;
         if (prevState !== newState) {
-            if (this instanceof ChildNode) {
+            if (isChildNode(this)) {
                 const parentState = this.parent.state;
                 (parentState as any)[this.key] = newState;
             }
@@ -82,7 +83,7 @@ abstract class Node {
 
     private bridgePath(keys: [NodeKey, ...NodeKey[]]) {
         let parentNode = this as Node;
-        const rootNode = (this instanceof ChildNode ? this.root : this) as RootNode;
+        const rootNode = (isChildNode(this) ? this.root : this) as RootNode;
         for (let index = 0; index < keys.length - 1; index++) {
             const key = keys[index];
             const state = (parentNode.state as any)[key];
@@ -114,7 +115,7 @@ abstract class Node {
                 if (currentNode.parent !== this) {
                     return currentNode.parent as ChildNode;
                 }
-            } else if (this instanceof ChildNode) {
+            } else if (isChildNode(this)) {
                 this.establishLink();
             }
         } else {
@@ -159,7 +160,7 @@ abstract class Node {
             this.linkedFromNodes = new Set();
         }
         this.linkedFromNodes.add(node);
-        if (this instanceof ChildNode) {
+        if (isChildNode(this)) {
             this.root.addLinkedNode(this);
         }
     }
@@ -169,7 +170,7 @@ abstract class Node {
             this.linkedFromNodes.delete(node);
             if (!this.linkedFromNodes.size) {
                 this.linkedFromNodes = undefined;
-                if (this instanceof ChildNode && !this.isLinkedToNode) {
+                if (isChildNode(this) && !this.isLinkedToNode) {
                     this.root.removeLinkedNode(this);
                 }
             }
@@ -177,7 +178,7 @@ abstract class Node {
     }
 
     private propagateUpdate() {
-        if (this instanceof ChildNode && this.parent.resolved) {
+        if (isChildNode(this) && this.parent.resolved) {
             this.parent.state = shallowCopy(this.parent.state as object);
             this.parent.propagateUpdate();
         }
@@ -237,7 +238,7 @@ abstract class Node {
                         }
                         let childNode = this.children.get(prop);
                         if (!childNode) {
-                            const rootNode = (this instanceof ChildNode ? this.root : this) as RootNode;
+                            const rootNode = (isChildNode(this) ? this.root : this) as RootNode;
                             childNode = new ChildNode(prop, rootNode, this, value);
                             this.children.set(prop, childNode);
                         }
@@ -285,7 +286,7 @@ export class RootNode extends Node {
     }
 }
 
-class ChildNode extends Node {
+export class ChildNode extends Node {
     public key: NodeKey;
     public root: RootNode;
     public parent: Node;

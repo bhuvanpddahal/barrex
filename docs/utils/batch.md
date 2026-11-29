@@ -64,7 +64,7 @@ import { batch, multiListener } from "barrex";
 import { sessionNotifier } from "./session-notifier";
 import { filterNotifier } from "./filter-notifier";
 
-multiListener(
+const unsubscribe = multiListener(
   [sessionNotifier.isAuthenticated, filterNotifier.activeTab],
   ([isAuthenticated, activeTab]) => {
     console.log("View state:", { isAuthenticated, activeTab });
