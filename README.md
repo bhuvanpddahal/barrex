@@ -2,7 +2,7 @@
 
 > The bare essentials for fine-grained state management in React.
 
-`barrex` is a lightweight, explicit, and fully-typed React state management library built on a proxy-driven path architecture. Designed as a predictable, easy-to-use alternative, it pairs a clean `.get()` and `.set()` API with fine-grained reactivity powered by `useSyncExternalStore`.
+`barrex` is a lightweight, explicit, and fully typed state management library for React, built around a proxy-driven path architecture. With a simple, intuitive `.get()` and `.set()` API, it makes fine-grained state management predictable and easy to work with.
 
 ---
 
@@ -19,6 +19,8 @@ _(Requires `react` >= 18 as a peer dependency)_
 ## Quick Start
 
 ### 1. Create a Notifier
+
+A notifier is the foundation of `barrex`. It holds your state and provides a reactive interface for reading and updating individual state properties.
 
 ```ts
 import { notifier } from "barrex";
@@ -38,7 +40,11 @@ export const counterNotifier = notifier<CounterState>({
 });
 ```
 
+Learn more about notifiers in [Core Concepts](./docs/core-concepts.md).
+
 ### 2. Use in React Components
+
+The `useListener` hook subscribes the component to the specified notifier and automatically re-renders it when the observed value changes.
 
 ```tsx
 import { useListener } from "barrex";
@@ -61,23 +67,33 @@ export function Counter() {
 
 ---
 
-## References
+## Documentation
 
-- **[Core Concepts](./docs/core-concepts.md)**
-- **Utilities**
-  - [notifier](./docs/utils/notifier.md)
-  - [listener](./docs/utils/listener.md)
-  - [multiListener](./docs/utils/multi-listener.md)
-  - [batch](./docs/utils/batch.md)
-- **Hooks**
-  - [useNotifier](./docs/hooks/use-notifier.md)
-  - [useListener](./docs/hooks/use-listener.md)
-  - [useMultiListener](./docs/hooks/use-multi-listener.md)
-- **Components**
-  - [Listener](./docs/components/listener.md)
-  - [MultiListener](./docs/components/multi-listener.md)
-  - [IsolatedContainer](./docs/components/isolated-container.md)
-- **[Nested Notifiers](./docs/nested-notifiers.md)**
+### Guides
+
+- [Core Concepts](./docs/core-concepts.md)
+- [Nested Notifiers](./docs/nested-notifiers.md)
+
+### API Reference
+
+**Utilities**
+
+- [notifier](./docs/utils/notifier.md)
+- [listener](./docs/utils/listener.md)
+- [multiListener](./docs/utils/multi-listener.md)
+- [batch](./docs/utils/batch.md)
+
+**Hooks**
+
+- [useNotifier](./docs/hooks/use-notifier.md)
+- [useListener](./docs/hooks/use-listener.md)
+- [useMultiListener](./docs/hooks/use-multi-listener.md)
+
+**Components**
+
+- [Listener](./docs/components/listener.md)
+- [MultiListener](./docs/components/multi-listener.md)
+- [IsolatedContainer](./docs/components/isolated-container.md)
 
 ---
 

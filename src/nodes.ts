@@ -16,7 +16,6 @@ import {
     isFunction,
     isNotifier,
     isObject,
-    isPrimitive,
     shallowCopy
 } from "./utils/helpers";
 import { batchDepth, enqueueCallbacks, flushPending } from "./utils/batch";
@@ -102,7 +101,7 @@ abstract class Node {
     }
 
     private resolveSubtree(state: unknown, keys?: [NodeKey, ...NodeKey[]]): ChildNode | undefined {
-        if (isPrimitive(state)) {
+        if (!isObject(state)) {
             if (!keys) this.resolved = true;
             return;
         }
@@ -142,7 +141,9 @@ abstract class Node {
                 }
             } else {
                 for (const key in state) {
-                    handleEntry(key, (state as any)[key]);
+                    if (Object.hasOwn(state, key)) {
+                        handleEntry(key, (state as any)[key]);
+                    }
                 }
             }
             if (currentNode) {

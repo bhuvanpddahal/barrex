@@ -6,7 +6,7 @@ The `notifier` function is the core primitive in `barrex` for creating global, r
 
 ## Overview
 
-Designed as the primary entry point for global store initialization, `notifier` wraps any valid JavaScript value or object into a deeply reactive, fully-typed proxy tree.
+Designed as the primary entry point for global store initialization, `notifier` wraps any valid JavaScript value or object (except functions) into a deeply reactive, fully-typed proxy tree.
 
 It acts as the single source of truth for your application state, allowing non-React services, vanilla utility functions, and React hooks (via `useListener` or `Listener`) to observe and mutate state predictably.
 

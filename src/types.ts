@@ -1,7 +1,6 @@
 import type { JSX, ReactNode } from "react";
 
 export type NodeKey = string | symbol;
-export type Primitive = boolean | number | string | bigint | symbol | Date | null | undefined;
 
 /** Built-in types that satisfy the `object` type. */
 type BuiltInObject =

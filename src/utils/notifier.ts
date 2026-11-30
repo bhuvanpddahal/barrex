@@ -2,8 +2,8 @@ import { RootNode } from "../nodes";
 import { isFunction, isNotifier } from "./helpers";
 import type { InitialState, Notifier } from "../types";
 
-const functionCannotBeNotifierMessage =
-    "A function cannot be a notifier. Replace it with other value, or add it as a property/method inside an object, or don't wrap it with notifier.";
+const functionsCannotBeNotifiersMessage =
+    "Functions cannot be notifiers. Wrap the function in an object/array, or pass a different value.";
 
 /**
  * Creates a core, global root-level state container wrapped in a deeply reactive proxy tree.
@@ -35,7 +35,7 @@ export function notifier<T>(initialState: unknown): Notifier<T> {
         ? (initialState)()
         : initialState;
     if (isFunction(resolvedState)) {
-        throw new Error(functionCannotBeNotifierMessage);
+        throw new Error(functionsCannotBeNotifiersMessage);
     }
     if (isNotifier(resolvedState)) {
         return resolvedState as Notifier<T>;
