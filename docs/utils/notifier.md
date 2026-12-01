@@ -48,9 +48,7 @@ You can pass either a direct value or a lazy initializer function (e.g., `() => 
 
 A core design tenet of `barrex` is that **raw functions cannot be notifiers**.
 
-- If the resolved state evaluates to a function at the root level, `notifier` will throw an error:
-
-  > `"A function cannot be a notifier. Replace it with other value, or add it as a property/method inside an object, or don't wrap it with notifier."`
+- If the resolved state evaluates to a function at the root level, `notifier` will throw an error.
 
 - **The Exception:** Functions _are_ fully supported and safely preserved when they reside as properties or methods inside an object (e.g., helper actions or methods attached to your state object).
 

@@ -76,24 +76,21 @@ export function Counter() {
 
 ### API Reference
 
-**Utilities**
+- **Utilities**
+  - [notifier](./docs/utils/notifier.md)
+  - [listener](./docs/utils/listener.md)
+  - [multiListener](./docs/utils/multi-listener.md)
+  - [batch](./docs/utils/batch.md)
 
-- [notifier](./docs/utils/notifier.md)
-- [listener](./docs/utils/listener.md)
-- [multiListener](./docs/utils/multi-listener.md)
-- [batch](./docs/utils/batch.md)
+- **Hooks**
+  - [useNotifier](./docs/hooks/use-notifier.md)
+  - [useListener](./docs/hooks/use-listener.md)
+  - [useMultiListener](./docs/hooks/use-multi-listener.md)
 
-**Hooks**
-
-- [useNotifier](./docs/hooks/use-notifier.md)
-- [useListener](./docs/hooks/use-listener.md)
-- [useMultiListener](./docs/hooks/use-multi-listener.md)
-
-**Components**
-
-- [Listener](./docs/components/listener.md)
-- [MultiListener](./docs/components/multi-listener.md)
-- [IsolatedContainer](./docs/components/isolated-container.md)
+- **Components**
+  - [Listener](./docs/components/listener.md)
+  - [MultiListener](./docs/components/multi-listener.md)
+  - [IsolatedContainer](./docs/components/isolated-container.md)
 
 ---
 

@@ -1,4 +1,4 @@
-import { VoidCallback } from "../types";
+import type { VoidCallback } from "../types";
 
 const pendingCallbacks = new Set<VoidCallback>();
 export let batchDepth = 0;
