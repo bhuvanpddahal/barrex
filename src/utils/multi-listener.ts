@@ -17,7 +17,7 @@ import { subscribeSymbol } from "../symbols";
  * @see [Barrex Docs](https://github.com/bhuvanpddahal/barrex/blob/main/docs/utils/multi-listener.md)
  * 
  * @param notifiers A readonly tuple array of source notifiers to subscribe to.
- * @param callback A callback function invoked immediately with the values tuple and on subsequent updates.
+ * @param onStateChange A callback function invoked immediately with the values tuple and on subsequent updates.
  * @returns A composite cleanup function to unsubscribe from all provided notifiers.
  * 
  * @example
@@ -36,14 +36,14 @@ export function multiListener<
     const T extends readonly Notifier<unknown>[]
 >(
     notifiers: T,
-    callback: ListenerCallback<InferNotifierStates<T>>
+    onStateChange: ListenerCallback<InferNotifierStates<T>>
 ): VoidCallback {
     let prevState: any = null;
     const listener = () => {
         const nextState = notifiers.map((notifier) => notifier.get()) as any;
         if (!areStatesEqual(prevState, nextState)) {
             prevState = nextState;
-            callback(nextState);
+            onStateChange(nextState);
         }
     };
     const unsubscribeFns = notifiers.map((notifier) => {

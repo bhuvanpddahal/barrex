@@ -25,16 +25,16 @@ import { listener } from "barrex";
 ```ts
 function listener<T>(
   notifier: Notifier<T>,
-  callback: ListenerCallback<T>,
+  onStateChange: ListenerCallback<T>,
 ): VoidCallback;
 ```
 
 ### Parameters
 
-| Parameter  | Type                 | Default      | Description                                                                                            |
-| ---------- | -------------------- | ------------ | ------------------------------------------------------------------------------------------------------ |
-| `notifier` | `Notifier<T>`        | **Required** | The source notifier instance to subscribe to.                                                          |
-| `callback` | `(state: T) => void` | **Required** | A callback function invoked immediately upon binding and subsequently every time the notifier updates. |
+| Parameter       | Type                 | Default      | Description                                                                                                  |
+| --------------- | -------------------- | ------------ | ------------------------------------------------------------------------------------------------------------ |
+| `notifier`      | `Notifier<T>`        | **Required** | The source notifier instance to subscribe to.                                                                |
+| `onStateChange` | `(state: T) => void` | **Required** | A callback function invoked immediately upon binding and subsequently every time the notifier state updates. |
 
 ### Return Value
 

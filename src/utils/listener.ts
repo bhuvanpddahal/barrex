@@ -16,7 +16,7 @@ import { subscribeSymbol } from "../symbols";
  * @see [Barrex Docs](https://github.com/bhuvanpddahal/barrex/blob/main/docs/utils/listener.md)
  * 
  * @param notifier The source notifier instance to subscribe to.
- * @param callback A callback function invoked immediately and on every state update.
+ * @param onStateChange A callback function invoked immediately and on every state update.
  * @returns A cleanup function to remove the subscription.
  * 
  * @example
@@ -30,16 +30,16 @@ import { subscribeSymbol } from "../symbols";
  */
 export function listener<T>(
     notifier: Notifier<T>,
-    callback: ListenerCallback<UnwrapNotifierState<T>>
+    onStateChange: ListenerCallback<UnwrapNotifierState<T>>
 ): VoidCallback {
     let prevState = notifier.get();
     const unsubscribe = (notifier as any)[subscribeSymbol](() => {
         const nextState = notifier.get();
         if (nextState !== prevState) {
             prevState = nextState;
-            callback(nextState);
+            onStateChange(nextState);
         }
     });
-    callback(prevState);
+    onStateChange(prevState);
     return unsubscribe;
 }

@@ -32,14 +32,19 @@
     "dev": "tsup --watch",
     "prepublishOnly": "npm run build"
   },
-  "peerDependencies": {
-    "react": ">=18.0.0"
-  },
   "devDependencies": {
     "@types/node": "^26.6.10",
     "@types/react": "^19.3.3",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   },
   "keywords": [
     "react",

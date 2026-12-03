@@ -25,16 +25,16 @@ import { multiListener } from "barrex";
 ```ts
 function multiListener<const T extends readonly Notifier<unknown>[]>(
   notifiers: T,
-  callback: ListenerCallback<InferNotifierValues<T>>,
+  onStateChange: ListenerCallback<InferNotifierValues<T>>,
 ): VoidCallback;
 ```
 
 ### Parameters
 
-| Parameter   | Type                                      | Default      | Description                                                                                                                  |
-| ----------- | ----------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `notifiers` | `readonly Notifier<unknown>[]`            | **Required** | A readonly tuple array of source notifiers to subscribe to.                                                                  |
-| `callback`  | `(state: InferNotifierValues<T>) => void` | **Required** | A callback function invoked immediately with the value tuple, and subsequently whenever any of the tracked notifiers update. |
+| Parameter       | Type                                      | Default      | Description                                                                                                                  |
+| --------------- | ----------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `notifiers`     | `readonly Notifier<unknown>[]`            | **Required** | A readonly tuple array of source notifiers to subscribe to.                                                                  |
+| `onStateChange` | `(state: InferNotifierValues<T>) => void` | **Required** | A callback function invoked immediately with the value tuple, and subsequently whenever any of the tracked notifiers update. |
 
 ### Return Value
 
