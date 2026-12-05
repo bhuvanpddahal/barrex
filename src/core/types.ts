@@ -45,8 +45,8 @@ type BaseNotifier<T> = {
     /** Retrieves the current value of the notifier state. */
     get(): UnwrapNotifierState<T>;
 
-    /** Updates the notifier state with a new value or an updater function, returning true if updated. */
-    set(state: SetState<UnwrapNotifierState<T>>): boolean;
+    /** Updates the notifier state with a new value or an updater function. */
+    set(state: SetState<UnwrapNotifierState<T>>): void;
 };
 
 /**

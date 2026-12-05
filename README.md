@@ -28,15 +28,15 @@ import { notifier } from "barrex";
 // Define your plain state object type
 interface CounterState {
   count: number;
-  increment: () => boolean;
-  reset: () => boolean;
+  increment: () => void;
+  reset: () => void;
 }
 
 // Initialize the notifier
 export const counterNotifier = notifier<CounterState>({
   count: 0,
-  increment: (): boolean => counterNotifier.count.set((c) => c + 1),
-  reset: (): boolean => counterNotifier.count.set(0),
+  increment: () => counterNotifier.count.set((c) => c + 1),
+  reset: () => counterNotifier.count.set(0),
 });
 ```
 

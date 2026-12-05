@@ -62,9 +62,7 @@ abstract class Node {
             if (batchDepth === 0) {
                 flushPending();
             }
-            return true;
         }
-        return false;
     };
 
     private subscribe = (callback: VoidCallback) => {
