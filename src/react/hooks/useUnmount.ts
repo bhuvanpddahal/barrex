@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import type { VoidCallback } from "../types";
+import type { VoidCallback } from "barrex/core";
 
 export function useUnmount(cleanup: VoidCallback) {
     if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {

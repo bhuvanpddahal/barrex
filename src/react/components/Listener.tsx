@@ -1,7 +1,8 @@
 import { memo } from "react";
 
-import { useListener } from "../hooks/useListener";
-import type { ListenerProps, UnwrapNotifierState } from "../types";
+import type { ListenerProps } from "@/react/types";
+import type { UnwrapNotifierState } from "barrex/core";
+import { useListener } from "@/react/hooks/useListener";
 
 function ListenerComponent<T, U = UnwrapNotifierState<T>>({
     notifier,

@@ -1,14 +1,17 @@
 import { useCallback, useRef, useSyncExternalStore } from "react";
 
+import {
+    areStatesEqual as areStatesEqualFn,
+    nullSymbol,
+    subscribeSymbol
+} from "#internal";
 import type {
     InferNotifierStates,
     Notifier,
     StatesComparer,
     StateSelector,
     VoidCallback
-} from "../types";
-import { nullSymbol, subscribeSymbol } from "../symbols";
-import { areStatesEqual as areStatesEqualFn } from "../utils/helpers";
+} from "barrex/core";
 
 /**
  * Subscribes a React component to multiple notifiers simultaneously, 

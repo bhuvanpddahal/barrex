@@ -1,7 +1,7 @@
 import { memo } from "react";
 
-import { useMultiListener } from "../hooks/useMultiListener";
-import type { MultiListenerComponent as MultiListenerComponentType } from "../types";
+import { useMultiListener } from "@/react/hooks/useMultiListener";
+import type { MultiListenerComponent as MultiListenerComponentType } from "@/react/types";
 
 function MultiListenerComponent({
     notifiers,

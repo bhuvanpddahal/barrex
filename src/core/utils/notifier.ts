@@ -1,6 +1,5 @@
-import { RootNode } from "../nodes";
-import { isFunction, isNotifier } from "./helpers";
-import type { InitialState, Notifier } from "../types";
+import type { InitialState, Notifier } from "@/core/types";
+import { isFunction, isNotifier, RootNode } from "#internal";
 
 const functionsCannotBeNotifiersMessage =
     "Functions cannot be notifiers. Wrap the function in an object/array, or pass a different value.";
@@ -16,7 +15,7 @@ const functionsCannotBeNotifiersMessage =
  * 
  * @template T The shape of the initial state.
  * @param initialState The initial value of the state, or a lazy initialization function returning the state.
- * @returns A root Notifier proxy instance.
+ * @returns A root notifier proxy instance.
  * 
  * @example
  * ```ts

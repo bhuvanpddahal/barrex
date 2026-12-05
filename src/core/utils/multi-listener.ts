@@ -3,9 +3,8 @@ import type {
     ListenerCallback,
     Notifier,
     VoidCallback
-} from "../types";
-import { areStatesEqual } from "./helpers";
-import { subscribeSymbol } from "../symbols";
+} from "@/core/types";
+import { areStatesEqual, subscribeSymbol } from "#internal";
 
 /**
  * Subscribes imperatively to multiple `barrex` notifiers simultaneously outside of React.

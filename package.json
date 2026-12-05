@@ -16,11 +16,28 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "imports": {
+    "#internal": {
+      "types": "./dist/internal/internal.d.ts",
+      "import": "./dist/internal/internal.js",
+      "require": "./dist/internal/internal.cjs"
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./core": {
+      "types": "./dist/core/core.d.ts",
+      "import": "./dist/core/core.js",
+      "require": "./dist/core/core.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/react.d.ts",
+      "import": "./dist/react/react.js",
+      "require": "./dist/react/react.cjs"
     }
   },
   "files": [

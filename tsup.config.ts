@@ -1,7 +1,12 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-    entry: ["src/index.ts"],
+    entry: {
+        index: "src/index.ts",
+        "core/core": "src/core.ts",
+        "react/react": "src/react.ts",
+        "internal/internal": "src/internal.ts"
+    },
     format: ["cjs", "esm"], // Generate both CommonJS and ES Modules
     dts: true,              // Automatically generate .d.ts type files
     splitting: false,
@@ -9,5 +14,10 @@ export default defineConfig({
     clean: true,            // Clean the dist folder before every build
     minify: true,           // Minify production output
     treeshake: true,
-    external: ["react"] // Keep React external to avoid bundling it
+    external: [
+        "react",
+        "barrex/core",
+        "barrex/react",
+        "#internal"
+    ] // Keep them external to avoid bundling
 });

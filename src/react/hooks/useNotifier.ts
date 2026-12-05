@@ -1,9 +1,12 @@
 import { useRef } from "react";
 
-import { useUnmount } from "./useUnmount";
-import { disposeSymbol } from "../symbols";
-import type { InitialState, Notifier } from "../types";
-import { notifier as createNotifier } from "../utils/notifier";
+import {
+    notifier as createNotifier,
+    type InitialState,
+    type Notifier
+} from "barrex/core";
+import { disposeSymbol } from "#internal";
+import { useUnmount } from "@/react/hooks/useUnmount";
 
 /**
  * Creates a component-scoped, lazy-initialized notifier with automatic 
@@ -17,7 +20,7 @@ import { notifier as createNotifier } from "../utils/notifier";
  * 
  * @template T The shape of the initial state.
  * @param initialState The initial value or a lazy initializer function returning the state.
- * @returns A root Notifier proxy instance.
+ * @returns A root notifier proxy instance.
  * 
  * @example
  * ```tsx

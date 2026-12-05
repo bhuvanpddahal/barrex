@@ -1,15 +1,14 @@
 import type {
-    NodeKey,
     SetState,
     StateUpdater,
     VoidCallback
-} from "./types";
+} from "barrex/core";
 import {
     disposeSymbol,
     getNodeSymbol,
     notifierSymbol,
     subscribeSymbol
-} from "./symbols";
+} from "@/internal/symbols";
 import {
     isArray,
     isChildNode,
@@ -17,8 +16,10 @@ import {
     isNotifier,
     isObject,
     shallowCopy
-} from "./utils/helpers";
-import { batchDepth, enqueueCallbacks, flushPending } from "./utils/batch";
+} from "@/internal/utils/helpers";
+import { batchDepth, enqueueCallbacks, flushPending } from "@/internal/utils/batch";
+
+type NodeKey = string | symbol;
 
 abstract class Node {
     protected state: unknown;

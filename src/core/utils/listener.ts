@@ -3,8 +3,8 @@ import type {
     Notifier,
     UnwrapNotifierState,
     VoidCallback
-} from "../types";
-import { subscribeSymbol } from "../symbols";
+} from "@/core/types";
+import { subscribeSymbol } from "#internal";
 
 /**
  * Subscribes imperatively to a `barrex` notifier outside of React component trees.

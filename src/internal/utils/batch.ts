@@ -1,4 +1,4 @@
-import type { VoidCallback } from "../types";
+import type { VoidCallback } from "barrex/core";
 
 const pendingCallbacks = new Set<VoidCallback>();
 export let batchDepth = 0;
@@ -12,7 +12,7 @@ export function flushPending() {
         try {
             callback();
         } catch (error) {
-            console.error("[barrex]: Error while flushing listener:", error);
+            console.error("[barrex] Error while flushing listener:", error);
         }
     }
 }

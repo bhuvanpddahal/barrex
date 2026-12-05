@@ -5,8 +5,8 @@ import type {
     StatesComparer,
     StateSelector,
     UnwrapNotifierState
-} from "../types";
-import { nullSymbol, subscribeSymbol } from "../symbols";
+} from "barrex/core";
+import { nullSymbol, subscribeSymbol } from "#internal";
 
 /**
  * Subscribes a React component to a `barrex` notifier, enabling precise, 

@@ -1,6 +1,6 @@
-import { ChildNode } from "../nodes";
-import type { Notifier } from "../types";
-import { notifierSymbol } from "../symbols";
+import type { Notifier } from "barrex/core";
+import { ChildNode } from "@/internal/nodes";
+import { notifierSymbol } from "@/internal/symbols";
 
 export function isNonNullObject(value: unknown): value is object {
     return typeof value === "object" && value !== null;
