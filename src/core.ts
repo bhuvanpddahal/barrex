@@ -1,5 +1,5 @@
 // Utilities
-export { batch } from "#internal";
+export { batch } from "@/core/utils/batch";
 export { notifier } from "@/core/utils/notifier";
 export { listener } from "@/core/utils/listener";
 export { multiListener } from "@/core/utils/multi-listener";

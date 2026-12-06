@@ -10,7 +10,7 @@ import { nullSymbol, subscribeSymbol } from "#internal";
 
 /**
  * Subscribes a React component to a `barrex` notifier, enabling precise, 
- * fine-grained reactivity using `useSyncExternalStore`.
+ * fine-grained reactivity.
  * 
  * @remarks
  * Components re-render only when the exact state slice or computed selector 

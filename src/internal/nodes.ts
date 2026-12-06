@@ -17,7 +17,7 @@ import {
     isObject,
     shallowCopy
 } from "@/internal/utils/helpers";
-import { batchDepth, enqueueCallbacks, flushPending } from "@/internal/utils/batch";
+import { batchDepth, enqueueCallbacks, flushPending } from "@/internal/utils/scheduler";
 
 type NodeKey = string | symbol;
 

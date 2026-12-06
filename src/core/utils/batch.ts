@@ -1,27 +1,9 @@
-import type { VoidCallback } from "barrex/core";
-
-const pendingCallbacks = new Set<VoidCallback>();
-export let batchDepth = 0;
-
-export function flushPending() {
-    if (pendingCallbacks.size === 0) return;
-
-    const callbacks = Array.from(pendingCallbacks);
-    pendingCallbacks.clear();
-    for (const callback of callbacks) {
-        try {
-            callback();
-        } catch (error) {
-            console.error("[barrex] Error while flushing listener:", error);
-        }
-    }
-}
-
-export function enqueueCallbacks(callbacks: Iterable<VoidCallback>) {
-    for (const callback of callbacks) {
-        pendingCallbacks.add(callback);
-    }
-}
+import {
+    batchDepth,
+    decrementBatchDepth,
+    flushPending,
+    incrementBatchDepth
+} from "#internal";
 
 /**
  * Groups multiple state updates so listeners flush once after the outermost
@@ -50,11 +32,11 @@ export function enqueueCallbacks(callbacks: Iterable<VoidCallback>) {
  * ```
  */
 export function batch<T>(updates: () => T): T {
-    batchDepth++;
+    incrementBatchDepth();
     try {
         return updates();
     } finally {
-        batchDepth--;
+        decrementBatchDepth();
         if (batchDepth === 0) {
             flushPending();
         }
