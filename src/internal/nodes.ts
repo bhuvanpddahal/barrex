@@ -21,6 +21,15 @@ import { batchDepth, enqueueCallbacks, flushPending } from "@/internal/utils/sch
 
 type NodeKey = string | symbol;
 
+const emptyTarget = Object.freeze({});
+
+function setTrap(_: object, prop: NodeKey): never {
+    const key = typeof prop === "string" ? prop : prop.toString();
+    throw new TypeError(
+        `Cannot directly assign to property "${key}" on a notifier. Use ".set()" instead.`
+    );
+}
+
 abstract class Node {
     protected state: unknown;
     public resolved: boolean;
@@ -214,11 +223,9 @@ abstract class Node {
         }
     }
 
-    private setTrap() { return false; }
-
     private createProxy() {
         return new Proxy(
-            {},
+            emptyTarget,
             {
                 get: (_, prop) => {
                     if (prop === "get") return this.get;
@@ -245,7 +252,7 @@ abstract class Node {
                         return childNode.proxy;
                     }
                 },
-                set: this.setTrap
+                set: setTrap
             }
         );
     }
