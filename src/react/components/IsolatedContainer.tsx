@@ -3,7 +3,7 @@ import { memo } from "react";
 import type { IsolatedContainerProps } from "@/react/types";
 
 function IsolatedContainerComponent({ children }: IsolatedContainerProps) {
-    return <>{children}</>;
+    return children;
 }
 
 /**

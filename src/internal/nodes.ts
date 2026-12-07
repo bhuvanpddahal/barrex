@@ -24,9 +24,13 @@ type NodeKey = string | symbol;
 const emptyTarget = Object.freeze({});
 
 function setTrap(_: object, prop: NodeKey): never {
-    const key = typeof prop === "string" ? prop : prop.toString();
+    const isString = typeof prop === "string";
+    const key = isString ? prop : prop.toString();
+    const isGetOrSet = isString && (key === "get" || key === "set");
     throw new TypeError(
-        `Cannot directly assign to property "${key}" on a notifier. Use ".set()" instead.`
+        isGetOrSet
+            ? `Cannot overwrite "${key}" on a notifier.`
+            : `Cannot directly assign to property "${key}" on a notifier. Use ".set()" instead.`
     );
 }
 
@@ -309,13 +313,13 @@ export class ChildNode extends Node {
 
     public get isLinkedToNode() { return !!this.linkedToNode; }
 
-    public dispose = () => {
+    public dispose() {
         if (this.linkedFromNodes) {
             this.linkedFromNodes.forEach((node) => node.severLink(false));
             this.linkedFromNodes = undefined;
         }
         this.severLink();
-    };
+    }
 
     public establishLink() {
         const linkedToNode: Node = (this.proxy as any)[getNodeSymbol];
@@ -334,7 +338,7 @@ export class ChildNode extends Node {
                 this.linkedToNode.removeLinkedFromNode(this);
             }
             this.linkedToNode = undefined;
-            this.proxy = {};
+            this.proxy = emptyTarget;
         }
     }
 }
