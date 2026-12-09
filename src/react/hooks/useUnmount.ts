@@ -3,7 +3,9 @@ import { useEffect, useRef } from "react";
 import type { VoidCallback } from "barrex/core";
 
 export function useUnmount(cleanup: VoidCallback) {
-    if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {
+    if (process.env.NODE_ENV === "production") {
+        useEffect(() => cleanup, []);
+    } else {
         const didRunStrictCleanupRef = useRef(false);
         useEffect(() => {
             return () => {
@@ -14,7 +16,5 @@ export function useUnmount(cleanup: VoidCallback) {
                 }
             };
         }, []);
-    } else {
-        useEffect(() => cleanup, []);
     }
 }

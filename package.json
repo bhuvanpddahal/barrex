@@ -38,6 +38,11 @@
       "types": "./dist/react/react.d.ts",
       "import": "./dist/react/react.js",
       "require": "./dist/react/react.cjs"
+    },
+    "./react-compat": {
+      "types": "./dist/react-compat/react-compat.d.ts",
+      "import": "./dist/react-compat/react-compat.js",
+      "require": "./dist/react-compat/react-compat.cjs"
     }
   },
   "files": [
@@ -52,14 +57,19 @@
   "devDependencies": {
     "@types/node": "^26.6.10",
     "@types/react": "^19.3.3",
+    "@types/use-sync-external-store": "^1.7.0",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "react": ">=18.0.0"
+    "react": ">=18.0.0",
+    "use-sync-external-store": ">=1.2.0"
   },
   "peerDependenciesMeta": {
     "react": {
+      "optional": true
+    },
+    "use-sync-external-store": {
       "optional": true
     }
   },

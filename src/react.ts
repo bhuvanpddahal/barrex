@@ -10,6 +10,7 @@ export { IsolatedContainer } from "@/react/components/IsolatedContainer";
 
 // Types
 export type {
+    IsolatedContainerProps,
     ListenerProps,
     MultiListenerProps,
     MultiListenerWithSelectorProps,

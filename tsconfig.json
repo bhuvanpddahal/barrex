@@ -17,6 +17,7 @@
             "@/*": ["./src/*"],
             "barrex/core": ["./src/core.ts"],
             "barrex/react": ["./src/react.ts"],
+            "barrex/react-compat": ["./src/react-compat.ts"],
             "#internal": ["./src/internal.ts"]
         }
     },

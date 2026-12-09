@@ -31,7 +31,7 @@ export function notifier<T>(initialState: InitialState<Notifier<T>>): Notifier<T
 export function notifier<T>(initialState: InitialState<T>): Notifier<T>;
 export function notifier<T>(initialState: unknown): Notifier<T> {
     const resolvedState = isFunction(initialState)
-        ? (initialState)()
+        ? initialState()
         : initialState;
     if (isFunction(resolvedState)) {
         throw new Error(functionsCannotBeNotifiersMessage);

@@ -12,7 +12,7 @@
 npm install barrex
 ```
 
-_(React hooks and components require `react` >= 18; core utilities work standalone.)_
+_(For core utilities, `react` is not required.)_
 
 ---
 
