@@ -12,7 +12,7 @@
 npm install barrex
 ```
 
-_(For core utilities, `react` is not required.)_
+_(For core utilities, `react` is not required. Learn more in [Installation & Compatibility](./docs/installation-and-compatibility.md))._
 
 ---
 
@@ -71,6 +71,7 @@ export function Counter() {
 
 ### Guides
 
+- [Installation & Compatibility](./docs/installation-and-compatibility.md)
 - [Core Concepts](./docs/core-concepts.md)
 - [Nested Notifiers](./docs/nested-notifiers.md)
 
