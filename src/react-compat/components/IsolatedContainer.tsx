@@ -1,9 +1,9 @@
-import { memo } from "react";
+import { type JSX, memo } from "react";
 
 import type { IsolatedContainerProps } from "barrex/react";
 
-function IsolatedContainerComponent({ children }: IsolatedContainerProps) {
-    return children;
+function IsolatedContainerComponent({ children }: IsolatedContainerProps): JSX.Element {
+    return children as JSX.Element;
 }
 
 /**

@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { type JSX, memo } from "react";
 
 import { useMultiListener } from "@/react/hooks/useMultiListener";
 import type { MultiListenerComponent as MultiListenerComponentType } from "@/react/types";
@@ -9,7 +9,7 @@ function MultiListenerComponent({
     areStatesEqual,
     stableChild,
     children
-}: any) {
+}: any): JSX.Element {
     const state = useMultiListener(notifiers, selector, areStatesEqual);
     return children(state, stableChild);
 }
@@ -35,7 +35,7 @@ function MultiListenerComponent({
  * </MultiListener>
  * ```
  */
-export const MultiListener: MultiListenerComponentType = memo(
+export const MultiListener = memo(
     MultiListenerComponent,
     (prevProps, nextProps) => {
         if (nextProps.isolated) return true;
@@ -47,4 +47,4 @@ export const MultiListener: MultiListenerComponentType = memo(
             prevProps.children === nextProps.children
         );
     }
-);
+) as MultiListenerComponentType;

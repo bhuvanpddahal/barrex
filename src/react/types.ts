@@ -93,10 +93,10 @@ export interface MultiListenerWithoutSelectorProps<
 export interface MultiListenerComponent {
     <const T extends readonly Notifier<unknown>[], const U>(
         props: MultiListenerWithSelectorProps<T, U>
-    ): ReactNode;
+    ): JSX.Element;
     <const T extends readonly Notifier<unknown>[]>(
         props: MultiListenerWithoutSelectorProps<T>
-    ): ReactNode;
+    ): JSX.Element;
 }
 
 /**

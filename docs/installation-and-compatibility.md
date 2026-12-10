@@ -1,4 +1,4 @@
-# Installation & Compatibility Guide
+# Installation & Compatibility
 
 `barrex` has a zero-dependency reactive core that works in any JavaScript or TypeScript environment, along with dedicated entry points for different versions of React.
 

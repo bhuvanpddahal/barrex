@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { type JSX, memo } from "react";
 
 import type { ListenerProps } from "@/react/types";
 import type { UnwrapNotifierState } from "barrex/core";
@@ -10,9 +10,9 @@ function ListenerComponent<T, U = UnwrapNotifierState<T>>({
     areStatesEqual,
     stableChild,
     children
-}: ListenerProps<T, U>) {
+}: ListenerProps<T, U>): JSX.Element {
     const state = useListener(notifier, selector, areStatesEqual);
-    return children(state, stableChild);
+    return children(state, stableChild) as JSX.Element;
 }
 
 /**
